@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoker Client — Бесплатный клиент для Minecraft 1.21.11</title>
+  <link rel="icon" type="image/png" href="assets/invoker_logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Soft organic blurred atmosphere background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <!-- Floating Frosted-Glass Header -->
+  <header class="site-header">
+    <div class="header-pill">
+      <a href="#about" class="brand-link" data-nav="about">
+        <span class="brand-logo-wrap">
+          <img src="assets/invoker_logo.png" alt="Invoker Client" />
+        </span>
+        <span class="brand-title">InvokerClient</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Навигация">
+        <button type="button" class="nav-link active" data-tab="about">О клиенте</button>
+        <button type="button" class="nav-link" data-tab="security">Безопасность</button>
+        <button type="button" class="nav-link" data-tab="play">Играть</button>
+        <button type="button" class="nav-link" data-tab="account">Аккаунт</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill-btn" id="themeToggle" title="Сменить тему" aria-label="Сменить тему">
+          <span class="theme-icon-wrap">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 14.2A7.8 7.8 0 1 1 9.8 4a6.2 6.2 0 0 0 10.2 10.2Z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3.8"/>
+              <line x1="12" y1="3.2" x2="12" y2="5.4"/>
+              <line x1="12" y1="18.6" x2="12" y2="20.8"/>
+              <line x1="5.8" y1="5.8" x2="7.3" y2="7.3"/>
+              <line x1="16.7" y1="16.7" x2="18.2" y2="18.2"/>
+              <line x1="3.2" y1="12" x2="5.4" y2="12"/>
+              <line x1="18.6" y1="12" x2="20.8" y2="12"/>
+              <line x1="5.8" y1="18.2" x2="7.3" y2="16.7"/>
+              <line x1="16.7" y1="7.3" x2="18.2" y2="5.8"/>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" class="btn-header-auth" id="headerAuthBtn">Регистрация</button>
+
+        <button type="button" class="btn-header-user hidden" id="headerUserBtn">
+          <span class="header-user-avatar" id="headerUserAvatar">U</span>
+          <span class="header-user-name" id="headerUserName">User</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- TAB 1: О КЛИЕНТЕ -->
+    <section class="tab-section active" id="tab-about">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            <span>MINECRAFT FABRIC 1.21.11 • 100% БЕСПЛАТНО</span>
+          </div>
+          <h1>Invoker Client</h1>
+          <p class="hero-lead">
+            Наш клиент полностью бесплатный! Он создан для одиночного мира — для фановой игры,
+            экспериментов с механиками и просто для приколов. Продуманный функционал,
+            плавный ClickGUI с мягкими блюрами и аккуратные визуальные функции без лишнего мусора.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn-primary btn-lg" data-goto="play">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Установить лаунчер</span>
+            </button>
+            <button type="button" class="btn-glass btn-lg" data-goto="security">
+              <span>О безопасности</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-val">20+</span>
+              <span class="metric-lbl">модулей и HUD</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-val">1.21.11</span>
+              <span class="metric-lbl">Fabric Loader</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-val">0 ₽</span>
+              <span class="metric-lbl">навсегда бесплатно</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Frosted-Glass ClickGUI Preview -->
+        <div class="hero-preview glass-card">
+          <div class="preview-header">
+            <div class="preview-brand">
+              <img src="assets/invoker_logo.png" alt="Invoker" />
+              <div>
+                <span class="preview-title">ClickGUI Preview</span>
+                <span class="preview-sub">Попробуй переключить модули</span>
+              </div>
+            </div>
+            <span class="preview-key-badge">RSHIFT</span>
+          </div>
+
+          <div class="preview-modules" id="previewModules">
+            <button type="button" class="preview-row on" data-preview-mod>
+              <div class="preview-row-info">
+                <span class="preview-mod-name">Fly</span>
+                <span class="preview-mod-cat">Movement</span>
+              </div>
+              <span class="mini-toggle" aria-hidden="true"><i></i></span>
+            </button>
+
+            <button type="button" class="preview-row on" data-preview-mod>
+              <div class="preview-row-info">
+                <span class="preview-mod-name">Bhop</span>
+                <span class="preview-mod-cat">Movement</span>
+              </div>
+              <span class="mini-toggle" aria-hidden="true"><i></i></span>
+            </button>
+
+            <button type="button" class="preview-row on" data-preview-mod>
+              <div class="preview-row-info">
+                <span class="preview-mod-name">Interface HUD</span>
+                <span class="preview-mod-cat">Render</span>
+              </div>
+              <span class="mini-toggle" aria-hidden="true"><i></i></span>
+            </button>
+
+            <button type="button" class="preview-row" data-preview-mod>
+              <div class="preview-row-info">
+                <span class="preview-mod-name">FreeCamera</span>
+                <span class="preview-mod-cat">Render</span>
+              </div>
+              <span class="mini-toggle" aria-hidden="true"><i></i></span>
+            </button>
+
+            <button type="button" class="preview-row" data-preview-mod>
+              <div class="preview-row-info">
+                <span class="preview-mod-name">AutoTotem</span>
+                <span class="preview-mod-cat">Combat</span>
+              </div>
+              <span class="mini-toggle" aria-hidden="true"><i></i></span>
+            </button>
+          </div>
+
+          <div class="preview-footer">
+            <span class="preview-status-dot"></span>
+            <span id="previewCountText">Активно модулей: 3</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Bento (Asymmetric, human-crafted) -->
+      <div class="features-block">
+        <div class="section-heading">
+          <span class="section-kicker">ЧТО ВНУТРИ</span>
+          <h2>Функционал и визуальные возможности</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="glass-card feature-card feature-wide">
+            <div class="feature-top">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </span>
+              <span class="feature-tag">Визуалы &amp; HUD</span>
+            </div>
+            <h3>Гладкий интерфейс и чистые визуалы</h3>
+            <p>
+              Кастомный шрифт Inter без лесенок, скруглённые стеклянные панели, тёмная и светлая темы,
+              выбор из 17 акцентов, масштабируемый HUD (Ватермарка, ArrayList, Keybinds, Potions, Inventory),
+              <strong>Fullbright</strong>, <strong>FreeCamera</strong>, <strong>Nametags</strong> и <strong>NoRender</strong> на 14 фильтров.
+            </p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-top">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                  <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                  <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+                </svg>
+              </span>
+              <span class="feature-tag">Movement</span>
+            </div>
+            <h3>Полный контроль движения</h3>
+            <p>
+              <strong>Fly</strong>, <strong>Bhop</strong> с разгоном, <strong>Speed</strong>, <strong>ElytraFly</strong>,
+              <strong>Spider</strong>, <strong>Jesus</strong> (вода и лава), <strong>NoFall</strong>, <strong>NoSlow</strong>,
+              <strong>SafeWalk</strong> и <strong>HighJump</strong>.
+            </p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-top">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M5 20a7 7 0 0 1 14 0"/>
+                </svg>
+              </span>
+              <span class="feature-tag">Combat, Player &amp; Misc</span>
+            </div>
+            <h3>Удобные утилиты на каждый день</h3>
+            <p>
+              <strong>AutoTotem</strong> по порогу ХП, <strong>FastBreak</strong>, <strong>FastPlace</strong>,
+              <strong>ChestStealer</strong>, <strong>MiddleClickPearl</strong>, <strong>TimeChanger</strong>,
+              <strong>WeatherChanger</strong> и нативный <strong>Discord RPC</strong>.
+            </p>
+          </article>
+
+          <article class="glass-card feature-card feature-wide">
+            <div class="feature-top">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3"/>
+                  <line x1="9" y1="4" x2="9" y2="20"/>
+                </svg>
+              </span>
+              <span class="feature-tag">InvokerLoader</span>
+            </div>
+            <h3>Собственный компактный лаунчер в одном .exe</h3>
+            <p>
+              Без распаковки папок и лишних файлов: один автономный <code>InvokerLoader.exe</code> с настройкой ОЗУ,
+              запоминанием входа, сменой темы и быстрым запуском Minecraft 1.21.11.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: БЕЗОПАСНОСТЬ -->
+    <section class="tab-section" id="tab-security">
+      <div class="section-banner glass-card">
+        <div class="shield-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3Z"/>
+            <polyline points="9 12 11.2 14.2 15.5 9.8"/>
+          </svg>
+        </div>
+        <div class="banner-copy">
+          <span class="section-kicker">ПРОВЕРЕНО И ПРОЗРАЧНО</span>
+          <h2>Мы гарантируем безопасность клиента</h2>
+          <p>
+            В Invoker Client и InvokerLoader <strong>нет вирусов, майнеров, стиллеров и любого другого вредоносного ПО</strong>.
+            Клиент создаётся специально для одиночной игры в Minecraft и бережно относится к твоей системе.
+          </p>
+        </div>
+      </div>
+
+      <div class="ledger-grid">
+        <div class="glass-card ledger-item">
+          <span class="ledger-num">01</span>
+          <h3>Ноль вирусов и скрытых процессов</h3>
+          <p>Лаунчер и мод не прописываются в автозагрузку Windows, не запускают фоновых сервисов и полностью закрываются после выхода.</p>
+        </div>
+
+        <div class="glass-card ledger-item">
+          <span class="ledger-num">02</span>
+          <h3>Локальное и аккуратное хранение</h3>
+          <p>Пароли в лоадере защищаются солёным SHA-256 хешем, а конфиги хранятся только локально на твоём ПК без скрытой телеметрии.</p>
+        </div>
+
+        <div class="glass-card ledger-item">
+          <span class="ledger-num">03</span>
+          <h3>Чистая сборка на Fabric 1.21.11</h3>
+          <p>Работает поверх официального Fabric Loader и Fabric API — без подмены системных библиотек и сторонних инжекторов.</p>
+        </div>
+
+        <div class="glass-card ledger-item">
+          <span class="ledger-num">04</span>
+          <h3>Один автономный файл</h3>
+          <p>Лаунчер собран в единый <code>InvokerLoader.exe</code> без лишних скриптов, батников и открытых исходников — просто скачал и запустил.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ИГРАТЬ -->
+    <section class="tab-section" id="tab-play">
+      <div class="play-card glass-card">
+        <div class="play-card-glow" aria-hidden="true"></div>
+
+        <div class="play-head">
+          <div class="play-medallion">
+            <img src="assets/invoker_logo.png" alt="Invoker Client" />
+          </div>
+          <span class="eyebrow-pill"><span class="eyebrow-dot"></span>WINDOWS 10 / 11 (x64) • FABRIC 1.21.11</span>
+          <h2>Просто скачайте лоадер, регистрируйтесь и спокойно играйте!</h2>
+          <p class="play-sub">
+            Один файл <code>InvokerLoader.exe</code> — не нужно ничего распаковывать или таскать с собой папки.
+            Регистрация занимает пару секунд, и сразу можно запускать игру.
+          </p>
+        </div>
+
+        <div class="steps-row">
+          <div class="step-pill">
+            <span class="step-num">01</span>
+            <div>
+              <strong>Войдите в аккаунт</strong>
+              <span>Регистрация или вход на сайте</span>
+            </div>
+          </div>
+          <div class="step-pill">
+            <span class="step-num">02</span>
+            <div>
+              <strong>Скачайте лоадер</strong>
+              <span>Один автономный файл .exe</span>
+            </div>
+          </div>
+          <div class="step-pill">
+            <span class="step-num">03</span>
+            <div>
+              <strong>Нажмите «Запустить»</strong>
+              <span>Minecraft 1.21.11 готов к игре</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="play-cta-block">
+          <button type="button" class="btn-primary btn-xl is-locked" id="downloadLoaderBtn" data-download-loader>
+            <svg class="icon-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+              <path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>
+            </svg>
+            <svg class="icon-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="downloadBtnText">Установить лаунчер</span>
+          </button>
+          <span class="download-meta locked" id="downloadFeedback">Для скачивания войдите или зарегистрируйтесь</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: АККАУНТ -->
+    <section class="tab-section" id="tab-account">
+      <!-- Logged-out state -->
+      <div class="account-guest glass-card" id="accountGuest">
+        <div class="guest-medallion">
+          <img src="assets/invoker_logo.png" alt="Invoker Client" />
+        </div>
+        <h2>Личный кабинет Invoker Client</h2>
+        <p>Войдите в свой аккаунт или создайте новый, чтобы управлять профилем и отображением никнейма в клиенте.</p>
+        <div class="guest-actions">
+          <button type="button" class="btn-primary btn-lg" id="accountRegisterBtn">Регистрация</button>
+          <button type="button" class="btn-glass btn-lg" id="accountLoginBtn">Войти</button>
+        </div>
+      </div>
+
+      <!-- Logged-in state -->
+      <div class="account-dashboard hidden" id="accountDashboard">
+        <div class="glass-card profile-hero-card">
+          <div class="profile-identity">
+            <div class="profile-avatar-lg" id="profileAvatar">U</div>
+            <div class="profile-meta">
+              <div class="profile-name-row">
+                <h2 id="profileUsername">User</h2>
+                <span class="pid-badge" id="profilePid">PID #1</span>
+                <span class="role-badge">Игрок • Бесплатно</span>
+              </div>
+              <p class="profile-since" id="profileSince">Аккаунт активен • Minecraft 1.21.11</p>
+            </div>
+          </div>
+
+          <button type="button" class="btn-danger-glass" id="accountLogoutBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>Выйти</span>
+          </button>
+        </div>
+
+        <div class="account-grid">
+          <div class="glass-card account-box">
+            <span class="section-kicker">ПРЕВЬЮ ВАТЕРМАРКИ</span>
+            <h3>Как твой ник выглядит в игре</h3>
+            <div class="wm-live-preview">
+              <span class="wm-logo-chip"><img src="assets/invoker_logo.png" alt="Invoker" /></span>
+              <strong>InvokerClient</strong>
+              <span class="wm-dot"></span>
+              <span id="wmPreviewUser">User</span>
+              <span class="wm-dot"></span>
+              <span>144 FPS</span>
+              <span class="wm-dot"></span>
+              <span>0 ms</span>
+            </div>
+            <button type="button" class="btn-primary account-dl-btn" data-download-loader>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Установить лаунчер</span>
+            </button>
+          </div>
+
+          <div class="glass-card account-box">
+            <span class="section-kicker">БЕЗОПАСНОСТЬ АККАУНТА</span>
+            <h3>Сменить пароль</h3>
+            <form id="changePasswordForm" class="inline-pwd-form" autocomplete="off">
+              <div class="field-well">
+                <input type="password" id="oldPasswordInput" placeholder="Старый пароль" required />
+              </div>
+              <div class="field-well">
+                <input type="password" id="newPasswordInput" placeholder="Новый пароль (от 4 символов)" minlength="4" required />
+              </div>
+              <div class="form-msg" id="pwdChangeMsg"></div>
+              <button type="submit" class="btn-glass">Обновить пароль</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-contact-bar glass-card">
+        <span class="footer-contact-title">Связь:</span>
+        <a class="footer-tg-link" href="https://t.me/invokerclient" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.2 4.6 2.8 11.8c-.9.35-.88 1.62.03 1.94l4.5 1.58 1.75 5.16c.28.82 1.32 1.06 1.94.44l2.6-2.62 4.6 3.36c.74.54 1.78.13 1.97-.76l2.3-14.9c.15-.9-.67-1.6-1.29-1.4Z"/>
+            <path d="M7.4 15.3 18 7.9"/>
+          </svg>
+          <span>Телеграм канал — <strong>https://t.me/invokerclient</strong></span>
+        </a>
+      </div>
+      <div class="footer-meta">
+        <span>Invoker Client • Для одиночного мира Minecraft 1.21.11</span>
+        <span>Полностью бесплатно</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Blurred-Backdrop Auth Modal (Регистрация / Вход) -->
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="modal-glass glass-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/>
+          <line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/>
+        </svg>
+      </button>
+
+      <div class="modal-brand">
+        <span class="brand-logo-wrap brand-logo-md">
+          <img src="assets/invoker_logo.png" alt="Invoker" />
+        </span>
+        <div>
+          <h3 id="modalTitle">Invoker Client</h3>
+          <p id="modalSubtitle">Создайте аккаунт или войдите в профиль</p>
+        </div>
+      </div>
+
+      <div class="modal-tabs" id="modalTabs" data-mode="register">
+        <div class="modal-tabs-thumb" aria-hidden="true"></div>
+        <button type="button" class="modal-tab-btn active" data-mode="register">Регистрация</button>
+        <button type="button" class="modal-tab-btn" data-mode="login">Вход</button>
+      </div>
+
+      <form id="modalAuthForm" class="modal-form" autocomplete="off">
+        <label class="modal-field">
+          <span>Никнейм</span>
+          <div class="field-well">
+            <input type="text" id="modalUsername" maxlength="20" placeholder="Например: User" spellcheck="false" required />
+          </div>
+        </label>
+
+        <label class="modal-field">
+          <span>Пароль</span>
+          <div class="field-well">
+            <input type="password" id="modalPassword" maxlength="64" placeholder="Минимум 4 символа" required />
+          </div>
+        </label>
+
+        <div class="form-msg" id="modalMsg"></div>
+
+        <button type="submit" class="btn-primary modal-submit" id="modalSubmitBtn">Создать аккаунт</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
